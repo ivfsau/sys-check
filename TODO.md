@@ -2,7 +2,7 @@ El Proyecto: sys-check (Auditor y Monitor ligero de Linux)
 
 La idea es un script ejecutable que revise el estado crítico de una máquina Linux en segundos, detecte anomalías y genere un reporte claro en terminal y en archivo de log.
 
-# 1) Recolector de métricas clave (45 min)
+# 1) Recolector de métricas clave
 
 Que el script capture y formatee 5 datos reales del sistema:
 Uptime y carga promedio (uptime / /proc/loadavg)

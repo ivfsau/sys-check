@@ -1,4 +1,4 @@
-# sys-pulse (`sys-check`)
+# sys-check
 
 Utilidad ligera de monitoreo de salud para servidores y estaciones de trabajo Linux, escrita en **Bash puro** sin dependencias externas. Diseñada para ejecutarse bajo demanda o mediante `cron` / `systemd timers`, generando reportes legibles y códigos de salida estándar para integración con alertas.
 
@@ -29,3 +29,32 @@ sys-check/
 ├── config.env      # Umbrales y parámetros configurables
 ├── .gitignore      # Excluye logs dinámicos del control de versiones
 └── logs/           # Directorio generado automáticamente (logs/health.log)
+
+# Ejemplo de salida:
+==========================================
+REPORTE SYS-PULSE - 2026-12-16 14:29:04
+Host: PC-01 | Uptime: up 1 hour, 2 minutes
+==========================================
+[OK]   Uso de RAM: 11%
+[OK]   Uso de Disco (/): 19%
+[OK]   Load 1m: 0.00 en 4 NUCLEOS
+[OK]   Temperatura de CPU: 59,0°C
+[OK]   Servicio 'cron': activo
+[OK]   Servicio 'ssh': activo
+Estado final de salida: 0
+
+## Instalación y uso
+
+Clonar el repositorio:
+
+git clone git@github.com:ivfsau/sys-check.git
+cd sys-check
+
+Dar permisos de ejecución y ajustar configuración:
+
+chmod +x sys-check.sh
+nano config.env
+
+Ejecutar el chequeo:
+
+./sys-check.sh
