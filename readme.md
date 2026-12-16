@@ -58,3 +58,41 @@ nano config.env
 Ejecutar el chequeo:
 
 ./sys-check.sh
+
+## Automatización con cron y rotación de logs (logrotate)
+
+1. Ejecución periódica cada 15 minutos con cron
+
+# Editá el crontab del usuario con crontab -e y agregá:
+
+PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+*/15 * * * * /home/ivan/Documentos/sys_check/sys-pulse.sh >/dev/null 2>&1
+
+(no olvides dejar un espacio antes de cerrar el crontab.)
+
+2. Rotación de logs/health.log rootless:
+
+# Creá los directorios de configuración y estado para el usuario:
+
+mkdir -p ~/.config/logrotate ~/.local/state/logrotate
+
+# Creá ~/.config/logrotate/sys-check.conf:
+
+[DIR]/sys_check/logs/health.log {
+    weekly
+    rotate 8
+    compress
+    delaycompress
+    missingok
+    notifempty
+    copytruncate
+}
+
+# Probar en modo debug o forzá una rotación usando la ruta completa /usr/sbin/logrotate:
+
+/usr/sbin/logrotate -d --state ~/.local/state/logrotate/status ~/.config/logrotate/sys-check.conf
+/usr/sbin/logrotate -f --state ~/.local/state/logrotate/status ~/.config/logrotate/sys-check.conf
+
+# Programá la revisión diaria en crontab -e:
+
+5 0 * * * /usr/sbin/logrotate --state [DIR]/.local/state/logrotate/status [DIR]/.config/logrotate/
