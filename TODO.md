@@ -19,10 +19,6 @@ Guardar esa misma ejecución con fecha y hora en un archivo logs/health.log y de
 
 # Proximo:
 
-Nivel 2 (Automatización real): Crear un servicio y un timer de systemd para que corra cada 15 minutos y rote los logs automáticamente con logrotate.
-
-Nivel 3 (Persistencia e historial): Guardar cada chequeo en una base SQLite o PostgreSQL chica para poder consultar picos históricos de consumo.
-
 Nivel 4 (Interfaz web / API): Levantar un endpoint mínimo (en PHP o Python) detrás de Apache/Nginx que lea el último reporte y muestre el estado en el navegador con semáforos.
 
 Nivel 5 (Notificaciones): Enviar un aviso por webhook (Discord o Telegram) únicamente cuando un estado pase de OK a CRIT (evitando spam si sigue caído).

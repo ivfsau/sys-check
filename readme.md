@@ -96,3 +96,24 @@ mkdir -p ~/.config/logrotate ~/.local/state/logrotate
 # Programá la revisión diaria en crontab -e:
 
 5 0 * * * /usr/sbin/logrotate --state [DIR]/.local/state/logrotate/status [DIR]/.config/logrotate/
+
+## Guardado en SQLite:
+
+sudo apt update && sudo apt install -y sqlite3
+
+Creamos una tabla:
+
+CREATE TABLE IF NOT EXISTS checks (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    time TEXT NOT NULL,
+    host TEXT NOT NULL,
+    mem_pct INTEGER NOT NULL,
+    disk_pct INTEGER NOT NULL,
+    carga_1m REAL NOT NULL,
+    nucleo INTEGER NOT NULL,
+    temp_c REAL,
+    exit_status INTEGER NOT NULL
+);
+
+CREATE INDEX IF NOT EXISTS idx_checks_time ON checks(time);
+CREATE INDEX IF NOT EXISTS idx_checks_host ON checks(host);
