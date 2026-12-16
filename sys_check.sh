@@ -129,7 +129,56 @@ for svc in $SERVICES; do
     fi
 done
 
+#Database:
+
+save_history() {
+    if [[ "${DB_ENABLED:-0}" -ne 1 ]]; then
+        return 0
+    fi
+
+    local db_path="$SCRIPT_DIR/${DB_FILE:-./data/sys-check.db}"
+    mkdir -p -m 750 "$(dirname "$db_path")"
+
+    sqlite3 "$db_path" <<'SQL'
+CREATE TABLE IF NOT EXISTS checks (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    time TEXT NOT NULL,
+    host TEXT NOT NULL,
+    mem_pct INTEGER NOT NULL,
+    disk_pct INTEGER NOT NULL,
+    carga_1m REAL NOT NULL,
+    nucleo INTEGER NOT NULL,
+    temp_c REAL,
+    exit_status INTEGER NOT NULL
+);
+CREATE INDEX IF NOT EXISTS idx_checks_time ON checks(time);
+CREATE INDEX IF NOT EXISTS idx_checks_host ON checks(host);
+SQL
+    local host_name temp_sql
+    host_name="$(hostname)"
+
+    if [[ -z "${TEMP_C:-}" ]]; then
+        temp_sql="NULL"
+    else
+        temp_sql="$(LC_ALL=C awk -v t="$TEMP_C" 'BEGIN { printf("%.1f", t / 1000) }')"
+    fi
+
+    local ts_esc host_esc load_esc
+    ts_esc="${TIMESTAMP//\'/\'\'}"
+    host_esc="${host_name//\'/\'\'}"
+    load_esc="$(LC_ALL=C awk -v l="$CARGA_1M" 'BEGIN { printf("%.2f", l + 0) }')"
+
+    sqlite3 "$db_path" <<SQL
+INSERT INTO checks (
+    time, host, mem_pct, disk_pct, carga_1m, nucleo, temp_c, exit_status
+) VALUES (
+    '$ts_esc', '$host_esc', $MEM_PCT, $DISK_PCT, $load_esc, $NUCLEOS, $temp_sql, $EXIT_STATUS
+);
+SQL
+}
+
 log_line "Estado final de salida: $EXIT_STATUS"
 log_line ""
 
+save_history
 exit $EXIT_STATUS

@@ -101,19 +101,25 @@ mkdir -p ~/.config/logrotate ~/.local/state/logrotate
 
 sudo apt update && sudo apt install -y sqlite3
 
-Creamos una tabla:
+La tabla se creará automaticamente.
+Consultas:
 
-CREATE TABLE IF NOT EXISTS checks (
-    id INTEGER PRIMARY KEY AUTOINCREMENT,
-    time TEXT NOT NULL,
-    host TEXT NOT NULL,
-    mem_pct INTEGER NOT NULL,
-    disk_pct INTEGER NOT NULL,
-    carga_1m REAL NOT NULL,
-    nucleo INTEGER NOT NULL,
-    temp_c REAL,
-    exit_status INTEGER NOT NULL
-);
+SELECT
+    host,
+    MAX(mem_pct)  AS peak_ram_pct,
+    MAX(disk_pct) AS peak_disk_pct,
+    MAX(carga_1m)  AS peak_load_1m,
+    MAX(temp_c)   AS peak_temp_c,
+    COUNT(*)      AS total_runs
+FROM checks
+GROUP BY host;
 
-CREATE INDEX IF NOT EXISTS idx_checks_time ON checks(time);
-CREATE INDEX IF NOT EXISTS idx_checks_host ON checks(host);
+SELECT
+    substr(time, 1, 10)        AS  dia,
+    ROUND(AVG(mem_pct), 1)     AS avg_ram,
+    MAX(mem_pct)               AS max_ram,
+    ROUND(AVG(temp_c), 1)      AS avg_temp,
+    MAX(temp_c)                AS max_temp
+FROM checks
+GROUP BY dia
+ORDER BY dia DESC;
