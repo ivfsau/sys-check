@@ -21,6 +21,4 @@ Guarda los registros en SQLite para poder identificar fallas o momentos criticos
 
 # Proximo:
 
-Nivel 4 (Interfaz web / API): Levantar un endpoint mínimo (en PHP o Python) detrás de Apache/Nginx que lea el último reporte y muestre el estado en el navegador con semáforos.
-
 Nivel 5 (Notificaciones): Enviar un aviso por webhook (Discord o Telegram) únicamente cuando un estado pase de OK a CRIT (evitando spam si sigue caído).
