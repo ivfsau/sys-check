@@ -15,7 +15,9 @@ Estado de servicios críticos definidos en una lista (ej: ssh, cron, apache2 o p
 Comparar los valores obtenidos contra config.env.
 Mostrar en pantalla un resumen con estados claros ([OK], [WARN], [CRIT]).
 Guardar esa misma ejecución con fecha y hora en un archivo logs/health.log y devolver un exit code distinto de 0 si hay algún estado crítico.
+# 3) Historico en SQLite
 
+Guarda los registros en SQLite para poder identificar fallas o momentos criticos de uso de PC.
 
 # Proximo:
 

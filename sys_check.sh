@@ -40,7 +40,7 @@ log_line()
 
 mkdir -p -m 750 "$SCRIPT_DIR/logs"
 log_line "=========================================="
-log_line "REPORTE SYS-PULSE - $TIMESTAMP"
+log_line "REPORTE SYS-CHECK - $TIMESTAMP"
 log_line "Host: $(hostname) | Uptime: $(uptime -p)"
 log_line "=========================================="
 
