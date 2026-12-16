@@ -66,7 +66,7 @@ Ejecutar el chequeo:
 # Editá el crontab del usuario con crontab -e y agregá:
 
 PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-*/15 * * * * /home/ivan/Documentos/sys_check/sys-pulse.sh >/dev/null 2>&1
+*/15 * * * * DIRECTORIO/sys_check/sys-pulse.sh >/dev/null 2>&1
 
 (no olvides dejar un espacio antes de cerrar el crontab.)
 
